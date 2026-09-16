@@ -1,0 +1,58 @@
+[gd_resource type="Theme" load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://graficos/interface/botao.png" id="1"]
+[ext_resource type="Texture2D" path="res://graficos/interface/botao_aceso.png" id="2"]
+[ext_resource type="FontFile" path="res://graficos/fontes/pixelify_sans.woff2" id="3"]
+
+[sub_resource type="StyleBoxTexture" id="normal"]
+texture = ExtResource("1")
+texture_margin_left = 34.0
+texture_margin_top = 18.0
+texture_margin_right = 34.0
+texture_margin_bottom = 18.0
+content_margin_top = 0.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="hover"]
+texture = ExtResource("2")
+texture_margin_left = 34.0
+texture_margin_top = 18.0
+texture_margin_right = 34.0
+texture_margin_bottom = 18.0
+content_margin_top = 0.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="pressed"]
+texture = ExtResource("2")
+texture_margin_left = 34.0
+texture_margin_top = 18.0
+texture_margin_right = 34.0
+texture_margin_bottom = 18.0
+content_margin_top = 4.0
+content_margin_bottom = 8.0
+modulate_color = Color(0.85, 0.8, 0.75, 1)
+
+[sub_resource type="StyleBoxEmpty" id="foco"]
+
+[sub_resource type="FontVariation" id="fonte"]
+base_font = ExtResource("3")
+opentype_features = {
+"liga": 0,
+"clig": 0,
+"dlig": 0
+}
+
+[resource]
+default_font = SubResource("fonte")
+default_font_size = 22
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_outline_color = Color(0.25, 0.08, 0.0, 1)
+Button/constants/outline_size = 8
+Button/font_sizes/font_size = 26
+Button/styles/normal = SubResource("normal")
+Button/styles/hover = SubResource("hover")
+Button/styles/pressed = SubResource("pressed")
+Button/styles/focus = SubResource("foco")

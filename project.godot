@@ -3,7 +3,22 @@ config_version=5
 [application]
 
 config/name="Garoto da Base"
+run/main_scene="res://cenas/menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://graficos/interface/logo.png"
+
+[autoload]
+
+Partida="*res://codigo/partida.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+
+[gui]
+
+theme/custom="res://graficos/interface/tema.tres"
 
 [rendering]
 

@@ -1,0 +1,94 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://codigo/menu.gd" id="e_1"]
+[ext_resource type="Texture2D" path="res://graficos/interface/fundo_menu.png" id="e_2"]
+[ext_resource type="Texture2D" path="res://graficos/interface/logo.png" id="e_3"]
+[ext_resource type="AudioStream" path="res://audio/trilhas/menu.ogg" id="e_4"]
+[ext_resource type="AudioStream" path="res://audio/efeitos/clique.wav" id="e_5"]
+[ext_resource type="AudioStream" path="res://audio/efeitos/bip.wav" id="e_6"]
+
+[node name="Menu" type="Control"]
+script = ExtResource("e_1")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fundo" type="TextureRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("e_2")
+expand_mode = 1
+
+[node name="Logo" type="TextureRect" parent="."]
+offset_left = 680
+offset_top = 30
+offset_right = 1240
+offset_bottom = 266
+texture = ExtResource("e_3")
+
+[node name="Botoes" type="VBoxContainer" parent="."]
+offset_left = 810
+offset_top = 300
+offset_right = 1110
+offset_bottom = 620
+theme_override_constants/separation = 14
+
+[node name="Jogar" type="Button" parent="Botoes"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 58)
+text = "Jogar"
+
+[node name="ComoJogar" type="Button" parent="Botoes"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 58)
+text = "Como jogar"
+
+[node name="Opcoes" type="Button" parent="Botoes"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 58)
+text = "Opções"
+
+[node name="Sair" type="Button" parent="Botoes"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 58)
+text = "Sair"
+
+[node name="Creditos" type="Label" parent="."]
+offset_left = 20
+offset_top = 680
+offset_right = 920
+offset_bottom = 710
+text = "Enzo M. M. Fernandes  •  Matheus C. S. Ribeiro  —  UNINOVE 2026"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 16
+theme_override_constants/outline_size = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+
+[node name="Musica" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_4")
+bus = &"Musica"
+volume_db = -4.0
+autoplay = true
+
+[node name="Clique" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_5")
+bus = &"Efeitos"
+
+[node name="Passar" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_6")
+bus = &"Efeitos"
+volume_db = -4.0
+
+[connection signal="finished" from="Musica" to="Musica" method="play"]
+[connection signal="pressed" from="Botoes/Jogar" to="." method="_on_jogar_pressed"]
+[connection signal="pressed" from="Botoes/ComoJogar" to="." method="_on_como_jogar_pressed"]
+[connection signal="pressed" from="Botoes/Opcoes" to="." method="_on_opcoes_pressed"]
+[connection signal="pressed" from="Botoes/Sair" to="." method="_on_sair_pressed"]
