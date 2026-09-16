@@ -20,6 +20,15 @@ window/size/viewport_height=720
 
 theme/custom="res://graficos/interface/tema.tres"
 
+[layer_names]
+
+2d_physics/layer_1="mundo"
+2d_physics/layer_2="heroi"
+2d_physics/layer_3="inimigos"
+2d_physics/layer_4="bola"
+2d_physics/layer_5="itens"
+2d_physics/layer_6="projeteis"
+
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0

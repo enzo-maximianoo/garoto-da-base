@@ -1,0 +1,277 @@
+[gd_scene load_steps=41 format=3]
+
+[ext_resource type="Script" path="res://codigo/heroi.gd" id="e_1"]
+[ext_resource type="Texture2D" path="res://graficos/personagens/heroi.png" id="e_2"]
+[ext_resource type="Texture2D" path="res://graficos/personagens/heroi_carrinho.png" id="e_14"]
+[ext_resource type="Shader" path="res://codigo/cor_do_time.gdshader" id="e_19"]
+[ext_resource type="Script" path="res://codigo/mira.gd" id="e_22"]
+[ext_resource type="Script" path="res://codigo/trajetoria.gd" id="e_23"]
+[ext_resource type="Script" path="res://codigo/camera.gd" id="e_27"]
+[ext_resource type="PackedScene" path="res://cenas/balao.tscn" id="e_30"]
+[ext_resource type="AudioStream" path="res://audio/efeitos/pulo.wav" id="e_31"]
+[ext_resource type="AudioStream" path="res://audio/efeitos/chute.wav" id="e_32"]
+[ext_resource type="AudioStream" path="res://audio/efeitos/chute_forte.wav" id="e_33"]
+[ext_resource type="AudioStream" path="res://audio/efeitos/carrinho.wav" id="e_34"]
+[ext_resource type="AudioStream" path="res://audio/efeitos/dano.wav" id="e_35"]
+[ext_resource type="AudioStream" path="res://audio/efeitos/sem_bola.wav" id="e_36"]
+[ext_resource type="AudioStream" path="res://audio/efeitos/pegar_bola.wav" id="e_37"]
+[ext_resource type="AudioStream" path="res://audio/efeitos/vida.wav" id="e_38"]
+[ext_resource type="AudioStream" path="res://audio/efeitos/bolas.wav" id="e_39"]
+[ext_resource type="AudioStream" path="res://audio/efeitos/medalha.wav" id="e_40"]
+
+[sub_resource type="AtlasTexture" id="s_3"]
+atlas = ExtResource("e_2")
+region = Rect2(0, 0, 222, 118)
+
+[sub_resource type="AtlasTexture" id="s_4"]
+atlas = ExtResource("e_2")
+region = Rect2(0, 118, 222, 118)
+
+[sub_resource type="AtlasTexture" id="s_5"]
+atlas = ExtResource("e_2")
+region = Rect2(222, 118, 222, 118)
+
+[sub_resource type="AtlasTexture" id="s_6"]
+atlas = ExtResource("e_2")
+region = Rect2(444, 118, 222, 118)
+
+[sub_resource type="AtlasTexture" id="s_7"]
+atlas = ExtResource("e_2")
+region = Rect2(666, 118, 222, 118)
+
+[sub_resource type="AtlasTexture" id="s_8"]
+atlas = ExtResource("e_2")
+region = Rect2(888, 118, 222, 118)
+
+[sub_resource type="AtlasTexture" id="s_9"]
+atlas = ExtResource("e_2")
+region = Rect2(0, 236, 222, 118)
+
+[sub_resource type="AtlasTexture" id="s_10"]
+atlas = ExtResource("e_2")
+region = Rect2(0, 354, 222, 118)
+
+[sub_resource type="AtlasTexture" id="s_11"]
+atlas = ExtResource("e_2")
+region = Rect2(0, 472, 222, 118)
+
+[sub_resource type="AtlasTexture" id="s_12"]
+atlas = ExtResource("e_2")
+region = Rect2(0, 590, 222, 118)
+
+[sub_resource type="AtlasTexture" id="s_13"]
+atlas = ExtResource("e_2")
+region = Rect2(0, 708, 222, 118)
+
+[sub_resource type="AtlasTexture" id="s_15"]
+atlas = ExtResource("e_14")
+region = Rect2(0, 0, 155, 118)
+
+[sub_resource type="AtlasTexture" id="s_16"]
+atlas = ExtResource("e_14")
+region = Rect2(155, 0, 155, 118)
+
+[sub_resource type="AtlasTexture" id="s_17"]
+atlas = ExtResource("e_14")
+region = Rect2(310, 0, 155, 118)
+
+[sub_resource type="SpriteFrames" id="s_18"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("s_3")}],
+"loop": true,
+"name": &"parado",
+"speed": 1.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("s_4")}, {"duration": 1.0, "texture": SubResource("s_5")}, {"duration": 1.0, "texture": SubResource("s_6")}, {"duration": 1.0, "texture": SubResource("s_7")}, {"duration": 1.0, "texture": SubResource("s_8")}],
+"loop": true,
+"name": &"correndo",
+"speed": 11.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("s_9")}],
+"loop": false,
+"name": &"pulando",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("s_10")}],
+"loop": false,
+"name": &"chute",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("s_11")}],
+"loop": false,
+"name": &"preparando",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("s_12")}],
+"loop": false,
+"name": &"chute_forte",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("s_13")}],
+"loop": false,
+"name": &"dano",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("s_15")}, {"duration": 1.0, "texture": SubResource("s_16")}, {"duration": 1.0, "texture": SubResource("s_17")}],
+"loop": false,
+"name": &"carrinho",
+"speed": 8.0
+}]
+
+[sub_resource type="ShaderMaterial" id="s_20"]
+shader = ExtResource("e_19")
+shader_parameter/cor_time = Color(1, 0.5, 0, 1)
+
+[sub_resource type="RectangleShape2D" id="s_21"]
+size = Vector2(34, 94)
+
+[sub_resource type="StyleBoxFlat" id="s_24"]
+bg_color = Color(0.1, 0.1, 0.12, 0.85)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="s_25"]
+bg_color = Color(1, 0.55, 0.1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="RectangleShape2D" id="s_26"]
+size = Vector2(70, 44)
+
+[sub_resource type="Animation" id="s_28"]
+resource_name = "piscar"
+length = 0.16
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.08), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.2)]}
+
+[sub_resource type="AnimationLibrary" id="s_29"]
+_data = {&"piscar": SubResource("s_28")}
+
+[node name="Heroi" type="CharacterBody2D"]
+script = ExtResource("e_1")
+collision_layer = 2
+collision_mask = 1
+floor_snap_length = 8.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+material = SubResource("s_20")
+sprite_frames = SubResource("s_18")
+animation = &"parado"
+autoplay = "parado"
+offset = Vector2(0, -56.0)
+
+[node name="Forma" type="CollisionShape2D" parent="."]
+position = Vector2(0, -48)
+shape = SubResource("s_21")
+
+[node name="PontoChute" type="Marker2D" parent="."]
+position = Vector2(14, -22)
+
+[node name="Mira" type="Node2D" parent="."]
+script = ExtResource("e_22")
+top_level = true
+z_index = 40
+
+[node name="Trajetoria" type="Node2D" parent="."]
+script = ExtResource("e_23")
+z_index = 39
+visible = false
+
+[node name="BarraForca" type="ProgressBar" parent="."]
+z_index = 40
+offset_left = -44
+offset_top = -150
+offset_right = 44
+offset_bottom = -136
+theme_override_styles/background = SubResource("s_24")
+theme_override_styles/fill = SubResource("s_25")
+show_percentage = false
+
+[node name="Carrinho" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+
+[node name="Forma" type="CollisionShape2D" parent="Carrinho"]
+position = Vector2(34, -24)
+shape = SubResource("s_26")
+
+[node name="Camera" type="Camera2D" parent="."]
+script = ExtResource("e_27")
+position = Vector2(0, -150)
+zoom = Vector2(1.45, 1.45)
+limit_left = 0
+limit_top = 133
+limit_bottom = 720
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
+drag_horizontal_enabled = true
+drag_left_margin = 0.1
+drag_right_margin = 0.1
+
+[node name="Invencivel" type="Timer" parent="."]
+wait_time = 1.2
+one_shot = true
+
+[node name="Piscar" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("s_29")}
+
+[node name="Balao" parent="." instance=ExtResource("e_30")]
+position = Vector2(12, -122)
+
+[node name="SomPulo" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_31")
+bus = &"Efeitos"
+
+[node name="SomChute" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_32")
+bus = &"Efeitos"
+
+[node name="SomChuteForte" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_33")
+bus = &"Efeitos"
+
+[node name="SomCarrinho" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_34")
+bus = &"Efeitos"
+
+[node name="SomDano" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_35")
+bus = &"Efeitos"
+
+[node name="SomSemBola" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_36")
+bus = &"Efeitos"
+
+[node name="SomPegar" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_37")
+bus = &"Efeitos"
+
+[node name="SomVida" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_38")
+bus = &"Efeitos"
+
+[node name="SomBolas" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_39")
+bus = &"Efeitos"
+
+[node name="SomMedalha" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_40")
+bus = &"Efeitos"
+
+[connection signal="body_entered" from="Carrinho" to="." method="_on_carrinho_body_entered"]
+[connection signal="timeout" from="Invencivel" to="." method="_on_invencivel_timeout"]
