@@ -1,0 +1,82 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://codigo/bola.gd" id="e_1"]
+[ext_resource type="Texture2D" path="res://graficos/interface/bola.png" id="e_2"]
+[ext_resource type="AudioStream" path="res://audio/efeitos/quique.wav" id="e_8"]
+
+[sub_resource type="CircleShape2D" id="s_3"]
+radius = 13
+
+[sub_resource type="CircleShape2D" id="s_4"]
+radius = 17
+
+[sub_resource type="CircleShape2D" id="s_5"]
+radius = 30
+
+[sub_resource type="Animation" id="s_6"]
+resource_name = "piscar_devagar"
+length = 1.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.5), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Color(1, 1, 1, 1), Color(1, 1, 0.6, 1)]}
+
+[sub_resource type="AnimationLibrary" id="s_7"]
+_data = {&"piscar_devagar": SubResource("s_6")}
+
+[node name="Bola" type="CharacterBody2D"]
+script = ExtResource("e_1")
+collision_layer = 8
+collision_mask = 1
+motion_mode = 1
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("e_2")
+
+[node name="Forma" type="CollisionShape2D" parent="."]
+shape = SubResource("s_3")
+
+[node name="Area" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+
+[node name="Forma" type="CollisionShape2D" parent="Area"]
+shape = SubResource("s_4")
+
+[node name="AreaPegar" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="Forma" type="CollisionShape2D" parent="AreaPegar"]
+shape = SubResource("s_5")
+
+[node name="Rastro" type="CPUParticles2D" parent="."]
+z_index = -1
+emitting = false
+amount = 24
+lifetime = 0.35
+local_coords = false
+gravity = Vector2(0, 0)
+scale_amount_min = 4.0
+scale_amount_max = 7.0
+color = Color(1, 0.75, 0.2, 0.8)
+
+[node name="Some" type="Timer" parent="."]
+wait_time = 9.0
+one_shot = true
+
+[node name="Pisca" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("s_7")}
+
+[node name="SomQuique" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_8")
+bus = &"Efeitos"
+volume_db = -6.0
+
+[connection signal="body_entered" from="Area" to="." method="_on_area_body_entered"]
+[connection signal="body_entered" from="AreaPegar" to="." method="_on_area_pegar_body_entered"]
+[connection signal="timeout" from="Some" to="." method="_on_some_timeout"]
