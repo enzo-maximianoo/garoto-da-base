@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://codigo/cartao.gd" id="e_1"]
+[ext_resource type="Texture2D" path="res://graficos/interface/cartao_amarelo.png" id="e_2"]
+[ext_resource type="AudioStream" path="res://audio/efeitos/cartao.wav" id="e_4"]
+
+[sub_resource type="RectangleShape2D" id="s_3"]
+size = Vector2(22, 26)
+
+[node name="Cartao" type="Area2D"]
+script = ExtResource("e_1")
+collision_layer = 32
+collision_mask = 3
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("e_2")
+
+[node name="Forma" type="CollisionShape2D" parent="."]
+shape = SubResource("s_3")
+
+[node name="Visivel" type="VisibleOnScreenNotifier2D" parent="."]
+
+[node name="SomCartao" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_4")
+bus = &"Efeitos"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="Visivel" to="." method="_on_visivel_screen_exited"]
