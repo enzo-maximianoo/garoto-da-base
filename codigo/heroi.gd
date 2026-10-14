@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-# O garoto da base. Anda, pula e chuta.
+# O garoto da base. Anda, pula, da carrinho e chuta.
 # Chute rapido: aperta J.  Chute mirado: segura J, mira com o mouse e solta J
 # quando a barra de forca estiver no ponto certo.
 
@@ -10,22 +10,34 @@ var velocidade = 320
 var forca_pulo = 780
 var gravidade = 1700
 var olhando = 1
-var ocupado = false        # durante chute
+var ocupado = false        # durante chute, carrinho ou dano
 var mirando = false
 var tempo_segurando = 0.0
 var forca = 0.0            # de 0 a 1, sobe e desce sozinha
 var forca_subindo = true
+var derrotado = false
+var parado_no_comeco = false
+var ultimo_chao = Vector2.ZERO
 
 
 func _ready():
 	Partida.heroi = self
+	ultimo_chao = global_position
 	$Mira.visible = false
 	$BarraForca.visible = false
+	$Carrinho/Forma.disabled = true
 
 
 func _physics_process(delta):
 	if not is_on_floor():
 		velocity.y += gravidade * delta
+	elif not derrotado:
+		ultimo_chao = global_position
+
+	if derrotado or parado_no_comeco:
+		velocity.x = move_toward(velocity.x, 0, 2000 * delta)
+		move_and_slide()
+		return
 
 	if mirando:
 		atualizar_mira(delta)
@@ -39,6 +51,8 @@ func _physics_process(delta):
 			# soltou rapido: chute normal
 			tempo_segurando = 0
 			chute_rapido()
+		if Input.is_action_just_pressed("carrinho") and is_on_floor():
+			carrinho()
 		if not ocupado and not mirando:
 			escolher_animacao()
 
@@ -58,6 +72,7 @@ func andar():
 func virar(lado):
 	olhando = lado
 	$Sprite.flip_h = (lado == -1)
+	$Carrinho.scale.x = lado
 
 
 func escolher_animacao():
@@ -174,3 +189,67 @@ func soltar_bola(vel, perfeito):
 	bola.perfeito = perfeito
 	get_parent().add_child(bola)
 	bola.global_position = $PontoChute.global_position + Vector2(olhando * 10, 0)
+
+
+# ---------------- carrinho ----------------
+
+func carrinho():
+	ocupado = true
+	$Sprite.play("carrinho")
+	$SomCarrinho.play()
+	$Carrinho/Forma.disabled = false
+	velocity.x = olhando * 520
+	await get_tree().create_timer(0.35).timeout
+	$Carrinho/Forma.set_deferred("disabled", true)
+	ocupado = false
+
+
+func _on_carrinho_body_entered(corpo):
+	if corpo.has_method("levar_dano"):
+		corpo.levar_dano(self)
+		var estrela = preload("res://cenas/impacto.tscn").instantiate()
+		get_parent().add_child(estrela)
+		estrela.global_position = corpo.global_position + Vector2(0, -50)
+
+
+# ---------------- dano ----------------
+
+func receber_dano(qtd, origem_x):
+	if derrotado or not $Invencivel.is_stopped():
+		return
+	Partida.perder_vida(qtd)
+	cancelar_mira()
+	$SomDano.play()
+	$Invencivel.start()
+	$Piscar.play("piscar")
+	if Partida.vidas <= 0:
+		derrotar()
+		return
+	ocupado = true
+	$Sprite.play("dano")
+	var lado = 1 if global_position.x > origem_x else -1
+	velocity = Vector2(lado * 320, -320)
+	$Balao.dizer(["Ai!", "Essa doeu!", "Falta!"].pick_random())
+	await get_tree().create_timer(0.35).timeout
+	ocupado = false
+
+
+func cancelar_mira():
+	mirando = false
+	tempo_segurando = 0
+	$Mira.visible = false
+	$BarraForca.visible = false
+	$Trajetoria.visible = false
+
+
+func derrotar():
+	derrotado = true
+	$Sprite.play("dano")
+	velocity = Vector2(0, -400)
+	await get_tree().create_timer(1.4).timeout
+	Partida.trocar_tela("res://cenas/derrota.tscn")
+
+
+func _on_invencivel_timeout():
+	$Piscar.stop()
+	$Sprite.modulate.a = 1.0
