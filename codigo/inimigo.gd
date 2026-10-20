@@ -1,8 +1,11 @@
 extends CharacterBody2D
 
-# Base de todos os inimigos: gravidade, vida, dano e morte.
+# Base de todos os inimigos: gravidade, vida, dano, apresentacao e balao de fala.
 # Cada inimigo (juiz, goleiro...) herda deste script e escreve o seu "comportamento".
 
+@export var tipo = "juiz"
+@export var nome_exibido = "Seu Arnaldo"
+@export_multiline var fala_apresentacao = "Aqui quem manda sou eu!"
 @export var vida = 3
 @export var pontos = 100
 @export var falas_dano = ["Ei!", "Falta!"]
@@ -22,6 +25,8 @@ func _physics_process(delta):
 		move_and_slide()
 		return
 	var heroi = Partida.heroi
+	if heroi and is_instance_valid(heroi):
+		checar_apresentacao(heroi)
 	if atordoado > 0:
 		atordoado -= delta
 		velocity.x = move_toward(velocity.x, 0, 900 * delta)
@@ -47,6 +52,16 @@ func virar_para(x):
 
 func distancia(heroi):
 	return abs(heroi.global_position.x - global_position.x)
+
+
+func checar_apresentacao(heroi):
+	if tipo in Partida.apresentados:
+		return
+	if distancia(heroi) < 620 and abs(heroi.global_position.y - global_position.y) < 300:
+		Partida.apresentados.append(tipo)
+		var fase = get_tree().current_scene
+		if fase.has_method("apresentar"):
+			fase.apresentar(self)
 
 
 # chamada pela bola, pelo carrinho... devolve true se o inimigo defendeu

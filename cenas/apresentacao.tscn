@@ -1,0 +1,64 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://codigo/apresentacao.gd" id="e_1"]
+[ext_resource type="Texture2D" path="res://graficos/interface/balao_grande.png" id="e_2"]
+[ext_resource type="AudioStream" path="res://audio/efeitos/bip.wav" id="e_3"]
+[ext_resource type="AudioStream" path="res://audio/efeitos/apito.wav" id="e_4"]
+
+[node name="Apresentacao" type="CanvasLayer"]
+script = ExtResource("e_1")
+process_mode = 3
+layer = 30
+
+[node name="Balao" type="NinePatchRect" parent="."]
+offset_left = 360
+offset_top = 70
+offset_right = 1020
+offset_bottom = 310
+pivot_offset = Vector2(40, 240)
+texture = ExtResource("e_2")
+patch_margin_left = 68
+patch_margin_top = 36
+patch_margin_right = 36
+patch_margin_bottom = 68
+
+[node name="Nome" type="Label" parent="Balao"]
+offset_left = 30
+offset_top = 18
+offset_right = 630
+offset_bottom = 50
+theme_override_colors/font_color = Color(0.85, 0.35, 0.02, 1)
+theme_override_font_sizes/font_size = 24
+text = "Nome"
+
+[node name="Texto" type="Label" parent="Balao"]
+offset_left = 30
+offset_top = 52
+offset_right = 630
+offset_bottom = 176
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.05, 0.05, 0.08, 1)
+theme_override_font_sizes/font_size = 24
+text = "..."
+
+[node name="Dica" type="Label" parent="."]
+offset_left = 900
+offset_top = 660
+offset_right = 1260
+offset_bottom = 700
+text = "Espaço ou clique ▶"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 20
+theme_override_constants/outline_size = 6
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+
+[node name="SomBip" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_3")
+bus = &"Efeitos"
+
+[node name="SomZoom" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_4")
+bus = &"Efeitos"
+volume_db = -8.0
+
