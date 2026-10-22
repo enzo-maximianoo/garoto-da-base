@@ -1,0 +1,371 @@
+[gd_scene load_steps=27 format=3]
+
+[ext_resource type="Script" path="res://codigo/historia.gd" id="e_1"]
+[ext_resource type="Texture2D" path="res://graficos/historia/cena1.png" id="e_2"]
+[ext_resource type="Texture2D" path="res://graficos/historia/vestiario.png" id="e_3"]
+[ext_resource type="Texture2D" path="res://graficos/historia/treino.png" id="e_17"]
+[ext_resource type="Shader" path="res://codigo/cor_do_time.gdshader" id="e_18"]
+[ext_resource type="Texture2D" path="res://graficos/historia/comemora_0.png" id="e_20"]
+[ext_resource type="AudioStream" path="res://audio/trilhas/historia.ogg" id="e_22"]
+[ext_resource type="AudioStream" path="res://audio/efeitos/bip.wav" id="e_23"]
+[ext_resource type="AudioStream" path="res://audio/efeitos/clique.wav" id="e_24"]
+[ext_resource type="AudioStream" path="res://audio/efeitos/medalha.wav" id="e_25"]
+[ext_resource type="AudioStream" path="res://audio/efeitos/torcida.wav" id="e_26"]
+
+[sub_resource type="CanvasItemMaterial" id="s_4"]
+blend_mode = 1
+
+[sub_resource type="StyleBoxEmpty" id="s_5"]
+
+[sub_resource type="StyleBoxEmpty" id="s_6"]
+
+[sub_resource type="StyleBoxEmpty" id="s_7"]
+
+[sub_resource type="StyleBoxEmpty" id="s_8"]
+
+[sub_resource type="StyleBoxEmpty" id="s_9"]
+
+[sub_resource type="StyleBoxEmpty" id="s_10"]
+
+[sub_resource type="StyleBoxEmpty" id="s_11"]
+
+[sub_resource type="StyleBoxEmpty" id="s_12"]
+
+[sub_resource type="StyleBoxEmpty" id="s_13"]
+
+[sub_resource type="StyleBoxEmpty" id="s_14"]
+
+[sub_resource type="StyleBoxEmpty" id="s_15"]
+
+[sub_resource type="StyleBoxEmpty" id="s_16"]
+
+[sub_resource type="ShaderMaterial" id="s_19"]
+shader = ExtResource("e_18")
+shader_parameter/cor_time = Color(1, 0.5, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="s_21"]
+bg_color = Color(0.05, 0.03, 0.1, 0.85)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.55, 0.1, 1)
+
+[node name="Historia" type="Control"]
+script = ExtResource("e_1")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Preto" type="ColorRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Imagem" type="TextureRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("e_2")
+expand_mode = 1
+pivot_offset = Vector2(640, 360)
+
+[node name="Vestiario" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fundo" type="TextureRect" parent="Vestiario"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("e_3")
+expand_mode = 1
+
+[node name="Sombras" type="Control" parent="Vestiario"]
+mouse_filter = 2
+offset_right = 1280
+offset_bottom = 720
+
+[node name="Luzes" type="Control" parent="Vestiario"]
+mouse_filter = 2
+offset_right = 1280
+offset_bottom = 720
+
+[node name="Armarios" type="Control" parent="Vestiario"]
+offset_right = 1280
+offset_bottom = 720
+mouse_filter = 2
+
+[node name="S0" type="ColorRect" parent="Vestiario/Sombras"]
+offset_left = 103
+offset_top = 70
+offset_right = 417
+offset_bottom = 620
+color = Color(0, 0, 0, 0.55)
+mouse_filter = 2
+
+[node name="L0" type="ColorRect" parent="Vestiario/Luzes"]
+offset_left = 103
+offset_top = 70
+offset_right = 417
+offset_bottom = 620
+color = Color(1, 0.85, 0.45, 0.22)
+mouse_filter = 2
+material = SubResource("s_4")
+
+[node name="Brilho0" type="CPUParticles2D" parent="Vestiario/Luzes/L0"]
+position = Vector2(157.0, 230)
+amount = 20
+lifetime = 1.2
+emission_shape = 3
+emission_rect_extents = Vector2(130, 150)
+gravity = Vector2(0, -30)
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(1, 0.95, 0.6, 0.8)
+
+[node name="A0" type="Button" parent="Vestiario/Armarios"]
+offset_left = 103
+offset_top = 70
+offset_right = 417
+offset_bottom = 620
+flat = true
+mouse_default_cursor_shape = 2
+theme_override_styles/focus = SubResource("s_5")
+theme_override_styles/hover = SubResource("s_6")
+theme_override_styles/pressed = SubResource("s_7")
+theme_override_styles/normal = SubResource("s_8")
+
+[node name="S1" type="ColorRect" parent="Vestiario/Sombras"]
+offset_left = 484
+offset_top = 70
+offset_right = 796
+offset_bottom = 620
+color = Color(0, 0, 0, 0.55)
+mouse_filter = 2
+
+[node name="L1" type="ColorRect" parent="Vestiario/Luzes"]
+offset_left = 484
+offset_top = 70
+offset_right = 796
+offset_bottom = 620
+color = Color(1, 0.85, 0.45, 0.22)
+mouse_filter = 2
+material = SubResource("s_4")
+
+[node name="Brilho1" type="CPUParticles2D" parent="Vestiario/Luzes/L1"]
+position = Vector2(156.0, 230)
+amount = 20
+lifetime = 1.2
+emission_shape = 3
+emission_rect_extents = Vector2(130, 150)
+gravity = Vector2(0, -30)
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(1, 0.95, 0.6, 0.8)
+
+[node name="A1" type="Button" parent="Vestiario/Armarios"]
+offset_left = 484
+offset_top = 70
+offset_right = 796
+offset_bottom = 620
+flat = true
+mouse_default_cursor_shape = 2
+theme_override_styles/focus = SubResource("s_9")
+theme_override_styles/hover = SubResource("s_10")
+theme_override_styles/pressed = SubResource("s_11")
+theme_override_styles/normal = SubResource("s_12")
+
+[node name="S2" type="ColorRect" parent="Vestiario/Sombras"]
+offset_left = 861
+offset_top = 70
+offset_right = 1175
+offset_bottom = 620
+color = Color(0, 0, 0, 0.55)
+mouse_filter = 2
+
+[node name="L2" type="ColorRect" parent="Vestiario/Luzes"]
+offset_left = 861
+offset_top = 70
+offset_right = 1175
+offset_bottom = 620
+color = Color(1, 0.85, 0.45, 0.22)
+mouse_filter = 2
+material = SubResource("s_4")
+
+[node name="Brilho2" type="CPUParticles2D" parent="Vestiario/Luzes/L2"]
+position = Vector2(157.0, 230)
+amount = 20
+lifetime = 1.2
+emission_shape = 3
+emission_rect_extents = Vector2(130, 150)
+gravity = Vector2(0, -30)
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(1, 0.95, 0.6, 0.8)
+
+[node name="A2" type="Button" parent="Vestiario/Armarios"]
+offset_left = 861
+offset_top = 70
+offset_right = 1175
+offset_bottom = 620
+flat = true
+mouse_default_cursor_shape = 2
+theme_override_styles/focus = SubResource("s_13")
+theme_override_styles/hover = SubResource("s_14")
+theme_override_styles/pressed = SubResource("s_15")
+theme_override_styles/normal = SubResource("s_16")
+
+[node name="FaixaTopo" type="ColorRect" parent="Vestiario"]
+offset_right = 1280
+offset_bottom = 64
+color = Color(0, 0, 0, 0.6)
+mouse_filter = 2
+
+[node name="NomeTime" type="Label" parent="Vestiario"]
+offset_left = 0
+offset_top = 4
+offset_right = 1280
+offset_bottom = 60
+text = "Escolha a sua camisa"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 38
+theme_override_constants/outline_size = 10
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+
+[node name="Comemoracao" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fundo" type="TextureRect" parent="Comemoracao"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("e_17")
+expand_mode = 1
+
+[node name="Garoto" type="Sprite2D" parent="Comemoracao"]
+material = SubResource("s_19")
+position = Vector2(640, 380)
+texture = ExtResource("e_20")
+
+[node name="Confete" type="CPUParticles2D" parent="Comemoracao"]
+position = Vector2(640, -20)
+emitting = false
+amount = 90
+lifetime = 4.0
+emission_shape = 3
+emission_rect_extents = Vector2(660, 10)
+direction = Vector2(0, 1)
+spread = 25.0
+gravity = Vector2(0, 120)
+initial_velocity_min = 60.0
+initial_velocity_max = 140.0
+angular_velocity_min = -300.0
+angular_velocity_max = 300.0
+scale_amount_min = 5.0
+scale_amount_max = 9.0
+
+[node name="Confete2" type="CPUParticles2D" parent="Comemoracao"]
+position = Vector2(640, -20)
+emitting = false
+amount = 90
+lifetime = 4.0
+emission_shape = 3
+emission_rect_extents = Vector2(660, 10)
+direction = Vector2(0, 1)
+spread = 25.0
+gravity = Vector2(0, 120)
+initial_velocity_min = 60.0
+initial_velocity_max = 140.0
+angular_velocity_min = -300.0
+angular_velocity_max = 300.0
+scale_amount_min = 5.0
+scale_amount_max = 9.0
+
+[node name="TrocaPose" type="Timer" parent="Comemoracao"]
+wait_time = 0.6
+autostart = true
+
+[node name="Caixa" type="Panel" parent="."]
+offset_left = 60
+offset_top = 560
+offset_right = 1220
+offset_bottom = 700
+theme_override_styles/panel = SubResource("s_21")
+
+[node name="Texto" type="Label" parent="Caixa"]
+offset_left = 24
+offset_top = 14
+offset_right = 1136
+offset_bottom = 110
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 26
+text = "..."
+
+[node name="Dica" type="Label" parent="Caixa"]
+offset_left = 860
+offset_top = 100
+offset_right = 1140
+offset_bottom = 134
+text = "Espaço / clique ▶"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 18
+theme_override_constants/outline_size = 6
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 0.75, 0.3, 1)
+
+[node name="Musica" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_22")
+bus = &"Musica"
+volume_db = -4.0
+autoplay = true
+
+[node name="Bip" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_23")
+bus = &"Efeitos"
+
+[node name="Clique" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_24")
+bus = &"Efeitos"
+
+[node name="Escolha" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_25")
+bus = &"Efeitos"
+
+[node name="Torcida" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_26")
+bus = &"Efeitos"
+
+[connection signal="timeout" from="Comemoracao/TrocaPose" to="." method="_on_troca_pose_timeout"]
+[connection signal="finished" from="Musica" to="Musica" method="play"]
