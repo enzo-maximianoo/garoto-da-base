@@ -23,6 +23,7 @@ var ultimo_chao = Vector2.ZERO
 func _ready():
 	Partida.heroi = self
 	ultimo_chao = global_position
+	$Sprite.material.set_shader_parameter("cor_time", Partida.cor_time())
 	$Mira.visible = false
 	$BarraForca.visible = false
 	$Carrinho/Forma.disabled = true

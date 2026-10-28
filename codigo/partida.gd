@@ -1,8 +1,13 @@
 extends Node
 
 # Guarda tudo que precisa passar de uma tela para outra:
-# vidas, bolas e pontos.
+# vidas, bolas, pontos, o time escolhido e quais inimigos ja foram apresentados.
 
+const TIMES = [
+	{"nome": "Rubro-Negro FC", "cor": Color(0.85, 0.08, 0.1), "cor2": Color(0.08, 0.08, 0.08)},
+	{"nome": "Alvinegro EC", "cor": Color(0.12, 0.12, 0.14), "cor2": Color(0.95, 0.95, 0.95)},
+	{"nome": "Verdão da Vila", "cor": Color(0.1, 0.6, 0.22), "cor2": Color(0.95, 0.95, 0.95)},
+]
 const FASES = ["res://cenas/fase_favela.tscn", "res://cenas/fase_cidade.tscn", "res://cenas/fase_estadio.tscn"]
 
 var vidas = 5
@@ -10,7 +15,9 @@ var vidas_max = 5
 var bolas = 5
 var bolas_max = 9
 var pontos = 0
+var time = 0
 var fase = 0
+var apresentados = []
 var heroi = null
 
 signal mudou
@@ -37,11 +44,24 @@ func criar_tecla(nome, teclas):
 		InputMap.action_add_event(nome, ev)
 
 
+func cor_time():
+	return TIMES[time]["cor"]
+
+
+func cor2_time():
+	return TIMES[time]["cor2"]
+
+
+func nome_time():
+	return TIMES[time]["nome"]
+
+
 func novo_jogo():
 	vidas = vidas_max
 	bolas = 5
 	pontos = 0
 	fase = 0
+	apresentados = []
 
 
 func ganhar_pontos(qtd):
