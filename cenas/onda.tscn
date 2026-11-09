@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://codigo/onda.gd" id="e_1"]
+[ext_resource type="Texture2D" path="res://graficos/interface/onda.png" id="e_2"]
+
+[sub_resource type="RectangleShape2D" id="s_3"]
+size = Vector2(36, 32)
+
+[node name="Onda" type="Area2D"]
+script = ExtResource("e_1")
+collision_layer = 32
+collision_mask = 2
+
+[node name="Desenho" type="Sprite2D" parent="."]
+texture = ExtResource("e_2")
+scale = Vector2(0.69, 0.69)
+texture_filter = 2
+offset = Vector2(0, -29)
+
+[node name="Forma" type="CollisionShape2D" parent="."]
+position = Vector2(0, -16)
+shape = SubResource("s_3")
+
+[node name="Tempo" type="Timer" parent="."]
+wait_time = 2.4
+one_shot = true
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Tempo" to="." method="_on_tempo_timeout"]

@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://codigo/raio.gd" id="e_1"]
+[ext_resource type="Texture2D" path="res://graficos/interface/raio.png" id="e_2"]
+
+[sub_resource type="RectangleShape2D" id="s_3"]
+size = Vector2(130, 28)
+
+[node name="Raio" type="Area2D"]
+script = ExtResource("e_1")
+collision_layer = 32
+collision_mask = 2
+
+[node name="Desenho" type="Node2D" parent="."]
+
+[node name="Sprite" type="Sprite2D" parent="Desenho"]
+texture = ExtResource("e_2")
+scale = Vector2(0.69, 0.69)
+texture_filter = 2
+
+[node name="Forma" type="CollisionShape2D" parent="."]
+shape = SubResource("s_3")
+
+[node name="Visivel" type="VisibleOnScreenNotifier2D" parent="."]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="Visivel" to="." method="_on_visivel_screen_exited"]

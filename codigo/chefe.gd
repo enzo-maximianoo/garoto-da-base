@@ -114,3 +114,5 @@ func soltar_ondas():
 		onda.direcao = lado
 		get_parent().add_child(onda)
 		onda.global_position = Vector2(global_position.x + lado * 70, global_position.y)
+	var cam = Partida.heroi.get_node("Camera")
+	cam.tremer()
