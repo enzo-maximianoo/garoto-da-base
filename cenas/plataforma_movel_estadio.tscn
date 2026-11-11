@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://codigo/plataforma_movel.gd" id="e_1"]
+[ext_resource type="Texture2D" path="res://graficos/cenarios/plataforma_estadio.png" id="e_2"]
+
+[sub_resource type="RectangleShape2D" id="s_3"]
+size = Vector2(196, 26)
+
+[node name="PlataformaMovel" type="Node2D"]
+script = ExtResource("e_1")
+
+[node name="Corpo" type="AnimatableBody2D" parent="."]
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="Corpo"]
+texture = ExtResource("e_2")
+centered = false
+position = Vector2(-5, -6)
+scale = Vector2(0.6897, 0.6897)
+texture_filter = 2
+
+[node name="Forma" type="CollisionShape2D" parent="Corpo"]
+position = Vector2(100, 13)
+shape = SubResource("s_3")
+

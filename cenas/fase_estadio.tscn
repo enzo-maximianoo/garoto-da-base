@@ -1,0 +1,239 @@
+[gd_scene load_steps=27 format=3]
+
+[ext_resource type="Script" path="res://codigo/fase.gd" id="e_1"]
+[ext_resource type="Texture2D" path="res://graficos/cenarios/fundo_estadio.png" id="e_2"]
+[ext_resource type="Shader" path="res://codigo/cor_do_time.gdshader" id="e_3"]
+[ext_resource type="Texture2D" path="res://graficos/cenarios/chao_estadio.png" id="e_5"]
+[ext_resource type="PackedScene" path="res://cenas/plataforma_estadio.tscn" id="e_9"]
+[ext_resource type="PackedScene" path="res://cenas/plataforma_movel_estadio.tscn" id="e_10"]
+[ext_resource type="PackedScene" path="res://cenas/item.tscn" id="e_11"]
+[ext_resource type="PackedScene" path="res://cenas/goleiro.tscn" id="e_12"]
+[ext_resource type="PackedScene" path="res://cenas/juiz.tscn" id="e_13"]
+[ext_resource type="PackedScene" path="res://cenas/bandeirinha.tscn" id="e_14"]
+[ext_resource type="PackedScene" path="res://cenas/heroi.tscn" id="e_15"]
+[ext_resource type="PackedScene" path="res://cenas/tecnico.tscn" id="e_16"]
+[ext_resource type="Texture2D" path="res://graficos/cenarios/grade.png" id="e_18"]
+[ext_resource type="AudioStream" path="res://audio/trilhas/chefe.ogg" id="e_20"]
+[ext_resource type="PackedScene" path="res://cenas/portao.tscn" id="e_21"]
+[ext_resource type="AudioStream" path="res://audio/trilhas/estadio.ogg" id="e_22"]
+[ext_resource type="AudioStream" path="res://audio/efeitos/torcida.wav" id="e_23"]
+[ext_resource type="PackedScene" path="res://cenas/hud.tscn" id="e_24"]
+[ext_resource type="PackedScene" path="res://cenas/pausa.tscn" id="e_25"]
+[ext_resource type="PackedScene" path="res://cenas/apresentacao.tscn" id="e_26"]
+
+[sub_resource type="ShaderMaterial" id="s_4"]
+shader = ExtResource("e_3")
+shader_parameter/cor_time = Color(1, 0.5, 0, 1)
+shader_parameter/torcida = true
+
+[sub_resource type="RectangleShape2D" id="s_6"]
+size = Vector2(6400, 140)
+
+[sub_resource type="RectangleShape2D" id="s_7"]
+size = Vector2(20, 800)
+
+[sub_resource type="RectangleShape2D" id="s_8"]
+size = Vector2(20, 800)
+
+[sub_resource type="RectangleShape2D" id="s_17"]
+size = Vector2(40, 600)
+
+[sub_resource type="RectangleShape2D" id="s_19"]
+size = Vector2(20, 900)
+
+[node name="Fase" type="Node2D"]
+script = ExtResource("e_1")
+nome_fase = "Fase 3 - O Estádio"
+tem_chefe = true
+final = true
+fala_inicio = "O estádio lotado... é o meu momento!"
+comprimento = 5800
+
+[node name="Fundo" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.063, 1)
+
+[node name="Imagem" type="Sprite2D" parent="Fundo"]
+texture = ExtResource("e_2")
+centered = false
+scale = Vector2(0.6897, 0.6897)
+position = Vector2(0, 133)
+texture_filter = 2
+material = SubResource("s_4")
+
+[node name="Telao" type="Label" parent="Fundo"]
+offset_left = 631
+offset_top = 289
+offset_right = 859
+offset_bottom = 361
+text = "BEM-VINDO, GAROTO!"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 20
+theme_override_constants/outline_size = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+autowrap_mode = 3
+
+[node name="Chao" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Terra" type="Polygon2D" parent="Chao"]
+color = Color(0.18, 0.55, 0.2, 1)
+polygon = PackedVector2Array(-300, 620, 6100, 620, 6100, 760, -300, 760)
+
+[node name="Textura" type="TextureRect" parent="Chao"]
+offset_left = -300
+offset_top = 614
+offset_right = 8980.0
+offset_bottom = 846.0
+scale = Vector2(0.6897, 0.6897)
+texture_filter = 2
+texture = ExtResource("e_5")
+stretch_mode = 1
+mouse_filter = 2
+
+[node name="Forma" type="CollisionShape2D" parent="Chao"]
+position = Vector2(2900.0, 690)
+shape = SubResource("s_6")
+
+[node name="ParedeEsq" type="CollisionShape2D" parent="Chao"]
+position = Vector2(-10, 300)
+shape = SubResource("s_7")
+
+[node name="ParedeDir" type="CollisionShape2D" parent="Chao"]
+position = Vector2(5810, 300)
+shape = SubResource("s_8")
+
+[node name="Plataformas" type="Node2D" parent="."]
+
+[node name="P0" parent="Plataformas" instance=ExtResource("e_9")]
+position = Vector2(1200, 505)
+
+[node name="P1" parent="Plataformas" instance=ExtResource("e_9")]
+position = Vector2(1800, 505)
+
+[node name="P2" parent="Plataformas" instance=ExtResource("e_9")]
+position = Vector2(2750, 505)
+
+[node name="P3" parent="Plataformas" instance=ExtResource("e_9")]
+position = Vector2(3020, 400)
+
+[node name="P4" parent="Plataformas" instance=ExtResource("e_9")]
+position = Vector2(3350, 505)
+
+[node name="Movel0" parent="Plataformas" instance=ExtResource("e_10")]
+position = Vector2(2280, 505)
+distancia = Vector2(240, 0)
+
+[node name="Itens" type="Node2D" parent="."]
+
+[node name="I0" parent="Itens" instance=ExtResource("e_11")]
+position = Vector2(650, 560)
+tipo = "medalha"
+
+[node name="I1" parent="Itens" instance=ExtResource("e_11")]
+position = Vector2(1300, 460)
+tipo = "bolas"
+
+[node name="I2" parent="Itens" instance=ExtResource("e_11")]
+position = Vector2(1900, 460)
+tipo = "vida"
+
+[node name="I3" parent="Itens" instance=ExtResource("e_11")]
+position = Vector2(3120, 355)
+tipo = "bolas"
+
+[node name="I4" parent="Itens" instance=ExtResource("e_11")]
+position = Vector2(3450, 460)
+tipo = "medalha"
+
+[node name="I5" parent="Itens" instance=ExtResource("e_11")]
+position = Vector2(4350, 560)
+tipo = "vida"
+
+[node name="I6" parent="Itens" instance=ExtResource("e_11")]
+position = Vector2(4480, 560)
+tipo = "bolas"
+
+[node name="Inimigos" type="Node2D" parent="."]
+
+[node name="Goleiro0" parent="Inimigos" instance=ExtResource("e_12")]
+position = Vector2(1000, 620)
+
+[node name="Juiz1" parent="Inimigos" instance=ExtResource("e_13")]
+position = Vector2(1550, 620)
+
+[node name="Bandeirinha2" parent="Inimigos" instance=ExtResource("e_14")]
+position = Vector2(2100, 620)
+
+[node name="Goleiro3" parent="Inimigos" instance=ExtResource("e_12")]
+position = Vector2(2700, 620)
+
+[node name="Juiz4" parent="Inimigos" instance=ExtResource("e_13")]
+position = Vector2(3200, 620)
+
+[node name="Bandeirinha5" parent="Inimigos" instance=ExtResource("e_14")]
+position = Vector2(3650, 620)
+
+[node name="Goleiro6" parent="Inimigos" instance=ExtResource("e_12")]
+position = Vector2(4050, 620)
+
+[node name="Heroi" parent="." instance=ExtResource("e_15")]
+position = Vector2(140, 620)
+
+[node name="Chefe" parent="." instance=ExtResource("e_16")]
+position = Vector2(5250, 620)
+
+[node name="Arena" type="Area2D" parent="."]
+position = Vector2(4760, 400)
+collision_layer = 0
+collision_mask = 2
+
+[node name="Forma" type="CollisionShape2D" parent="Arena"]
+shape = SubResource("s_17")
+
+[node name="ParedeArena" type="StaticBody2D" parent="."]
+position = Vector2(4600, 400)
+collision_mask = 0
+visible = false
+
+[node name="Grade" type="Sprite2D" parent="ParedeArena"]
+texture = ExtResource("e_18")
+centered = false
+scale = Vector2(0.6897, 0.6897)
+texture_filter = 2
+position = Vector2(-48, -260)
+
+[node name="Forma" type="CollisionShape2D" parent="ParedeArena"]
+shape = SubResource("s_19")
+disabled = true
+
+[node name="MusicaChefe" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_20")
+bus = &"Musica"
+volume_db = -4.0
+
+[node name="Portao" parent="." instance=ExtResource("e_21")]
+position = Vector2(5670, 620)
+
+[node name="Musica" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_22")
+bus = &"Musica"
+volume_db = -4.0
+
+[node name="SomTorcida" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_23")
+bus = &"Efeitos"
+
+[node name="HUD" parent="." instance=ExtResource("e_24")]
+
+[node name="Pausa" parent="." instance=ExtResource("e_25")]
+
+[node name="CameraApresentacao" type="Camera2D" parent="."]
+process_mode = 3
+
+[node name="Apresentacao" parent="." instance=ExtResource("e_26")]
+
+[connection signal="body_entered" from="Arena" to="." method="_on_arena_body_entered"]
+[connection signal="finished" from="MusicaChefe" to="MusicaChefe" method="play"]
+[connection signal="finished" from="Musica" to="Musica" method="play"]
