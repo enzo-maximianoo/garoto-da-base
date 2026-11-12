@@ -1,0 +1,68 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://codigo/voltar_menu.gd" id="e_1"]
+[ext_resource type="Texture2D" path="res://graficos/historia/treino.png" id="e_2"]
+
+[node name="ComoJogar" type="Control"]
+script = ExtResource("e_1")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fundo" type="TextureRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("e_2")
+expand_mode = 1
+modulate = Color(0.45, 0.45, 0.55, 1)
+
+[node name="Titulo" type="Label" parent="."]
+offset_left = 0
+offset_top = 30
+offset_right = 1280
+offset_bottom = 100
+text = "COMO JOGAR"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 52
+theme_override_constants/outline_size = 10
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 0.65, 0.15, 1)
+
+[node name="Texto" type="Label" parent="."]
+offset_left = 120
+offset_top = 120
+offset_right = 1160
+offset_bottom = 600
+text = "A / D ou setas  —  andar\nW, Espaço ou seta pra cima  —  pular\nJ (aperta)  —  chute rápido\nJ (segura)  —  chute mirado: mire com o MOUSE e solte o J\n        quando a barra estiver no AMARELO para um chute PERFEITO\nK  —  carrinho\nEsc ou P  —  pausar\n\nA bola quica nos inimigos e pode acertar dois de uma vez!\nBola parada no chão pode ser pega de volta.\nO goleiro agarra chutes de frente: use carrinho, chute por trás ou um chute perfeito.\nEnergético = +1 vida   •   Rede de bolas = +3 bolas   •   Medalha = +50 pontos"
+theme_override_font_sizes/font_size = 24
+theme_override_constants/outline_size = 6
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+
+[node name="Credito" type="Label" parent="."]
+offset_left = 0
+offset_top = 610
+offset_right = 1280
+offset_bottom = 640
+text = "Fonte: Pixelify Sans (licença SIL OFL)  •  Imagens geradas por IA  •  Sons e músicas sintetizados pelo grupo"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 16
+theme_override_constants/outline_size = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+
+[node name="Voltar" type="Button" parent="."]
+offset_left = 540
+offset_top = 650
+offset_right = 740
+offset_bottom = 706
+text = "Voltar"
+
+[connection signal="pressed" from="Voltar" to="." method="_on_voltar_pressed"]

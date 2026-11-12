@@ -1,0 +1,50 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://codigo/pausa.gd" id="e_1"]
+
+[node name="Pausa" type="CanvasLayer"]
+script = ExtResource("e_1")
+process_mode = 3
+layer = 20
+
+[node name="Escuro" type="ColorRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Titulo" type="Label" parent="."]
+offset_left = 340
+offset_top = 170
+offset_right = 940
+offset_bottom = 270
+text = "PAUSA"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 64
+theme_override_constants/outline_size = 12
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 0.65, 0.15, 1)
+
+[node name="Botoes" type="VBoxContainer" parent="."]
+offset_left = 490
+offset_top = 300
+offset_right = 790
+offset_bottom = 440
+theme_override_constants/separation = 16
+
+[node name="Continuar" type="Button" parent="Botoes"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 56)
+text = "Continuar"
+
+[node name="Menu" type="Button" parent="Botoes"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 56)
+text = "Menu principal"
+
+[connection signal="pressed" from="Botoes/Continuar" to="." method="_on_continuar_pressed"]
+[connection signal="pressed" from="Botoes/Menu" to="." method="_on_menu_pressed"]

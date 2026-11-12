@@ -1,0 +1,94 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://codigo/opcoes.gd" id="e_1"]
+[ext_resource type="Texture2D" path="res://graficos/historia/treino.png" id="e_2"]
+[ext_resource type="AudioStream" path="res://audio/efeitos/medalha.wav" id="e_3"]
+
+[node name="Opcoes" type="Control"]
+script = ExtResource("e_1")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fundo" type="TextureRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("e_2")
+expand_mode = 1
+modulate = Color(0.45, 0.45, 0.55, 1)
+
+[node name="Titulo" type="Label" parent="."]
+offset_left = 0
+offset_top = 60
+offset_right = 1280
+offset_bottom = 140
+text = "OPÇÕES"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 52
+theme_override_constants/outline_size = 10
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 0.65, 0.15, 1)
+
+[node name="Caixa" type="VBoxContainer" parent="."]
+offset_left = 390
+offset_top = 190
+offset_right = 890
+offset_bottom = 560
+theme_override_constants/separation = 18
+
+[node name="LMusica" type="Label" parent="Caixa"]
+layout_mode = 2
+text = "Volume da música"
+theme_override_font_sizes/font_size = 26
+theme_override_constants/outline_size = 6
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+
+[node name="Musica" type="HSlider" parent="Caixa"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 32)
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="LEfeitos" type="Label" parent="Caixa"]
+layout_mode = 2
+text = "Volume dos efeitos"
+theme_override_font_sizes/font_size = 26
+theme_override_constants/outline_size = 6
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+
+[node name="Efeitos" type="HSlider" parent="Caixa"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 32)
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="TelaCheia" type="CheckButton" parent="Caixa"]
+layout_mode = 2
+text = "Tela cheia"
+theme_override_font_sizes/font_size = 26
+
+[node name="Voltar" type="Button" parent="."]
+offset_left = 540
+offset_top = 600
+offset_right = 740
+offset_bottom = 658
+text = "Voltar"
+
+[node name="Teste" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_3")
+bus = &"Efeitos"
+
+[connection signal="value_changed" from="Caixa/Musica" to="." method="_on_musica_value_changed"]
+[connection signal="value_changed" from="Caixa/Efeitos" to="." method="_on_efeitos_value_changed"]
+[connection signal="toggled" from="Caixa/TelaCheia" to="." method="_on_tela_cheia_toggled"]
+[connection signal="pressed" from="Voltar" to="." method="_on_voltar_pressed"]
