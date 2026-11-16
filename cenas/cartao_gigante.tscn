@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://codigo/cartao_gigante.gd" id="e_1"]
+[ext_resource type="Texture2D" path="res://graficos/interface/cartao_vermelho.png" id="e_2"]
+
+[sub_resource type="RectangleShape2D" id="s_3"]
+size = Vector2(44, 58)
+
+[node name="CartaoGigante" type="Area2D"]
+script = ExtResource("e_1")
+collision_layer = 32
+collision_mask = 2
+z_index = 5
+
+[node name="Sprite" type="Sprite2D" parent="."]
+scale = Vector2(2.2, 2.2)
+texture = ExtResource("e_2")
+
+[node name="Forma" type="CollisionShape2D" parent="."]
+shape = SubResource("s_3")
+
+[node name="Brilho" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 30
+lifetime = 0.4
+local_coords = false
+gravity = Vector2(0, 0)
+scale_amount_min = 4.0
+scale_amount_max = 8.0
+color = Color(1, 0.2, 0.15, 0.8)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

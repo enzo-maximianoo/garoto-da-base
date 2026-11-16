@@ -1,0 +1,179 @@
+[gd_scene load_steps=25 format=3]
+
+[ext_resource type="Script" path="res://codigo/tecnico.gd" id="e_1"]
+[ext_resource type="Texture2D" path="res://graficos/personagens/tecnico.png" id="e_2"]
+[ext_resource type="PackedScene" path="res://cenas/balao.tscn" id="e_20"]
+[ext_resource type="AudioStream" path="res://audio/efeitos/dano_inimigo.wav" id="e_21"]
+[ext_resource type="AudioStream" path="res://audio/efeitos/inimigo_caiu.wav" id="e_22"]
+[ext_resource type="AudioStream" path="res://audio/efeitos/chute_forte.wav" id="e_23"]
+[ext_resource type="AudioStream" path="res://audio/efeitos/impacto.wav" id="e_24"]
+
+[sub_resource type="AtlasTexture" id="s_3"]
+atlas = ExtResource("e_2")
+region = Rect2(0, 0, 354, 302)
+
+[sub_resource type="AtlasTexture" id="s_4"]
+atlas = ExtResource("e_2")
+region = Rect2(0, 302, 354, 302)
+
+[sub_resource type="AtlasTexture" id="s_5"]
+atlas = ExtResource("e_2")
+region = Rect2(354, 302, 354, 302)
+
+[sub_resource type="AtlasTexture" id="s_6"]
+atlas = ExtResource("e_2")
+region = Rect2(708, 302, 354, 302)
+
+[sub_resource type="AtlasTexture" id="s_7"]
+atlas = ExtResource("e_2")
+region = Rect2(1062, 302, 354, 302)
+
+[sub_resource type="AtlasTexture" id="s_8"]
+atlas = ExtResource("e_2")
+region = Rect2(0, 604, 354, 302)
+
+[sub_resource type="AtlasTexture" id="s_9"]
+atlas = ExtResource("e_2")
+region = Rect2(354, 604, 354, 302)
+
+[sub_resource type="AtlasTexture" id="s_10"]
+atlas = ExtResource("e_2")
+region = Rect2(0, 906, 354, 302)
+
+[sub_resource type="AtlasTexture" id="s_11"]
+atlas = ExtResource("e_2")
+region = Rect2(0, 1208, 354, 302)
+
+[sub_resource type="AtlasTexture" id="s_12"]
+atlas = ExtResource("e_2")
+region = Rect2(0, 1510, 354, 302)
+
+[sub_resource type="AtlasTexture" id="s_13"]
+atlas = ExtResource("e_2")
+region = Rect2(0, 1812, 354, 302)
+
+[sub_resource type="SpriteFrames" id="s_14"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("s_3")}],
+"loop": false,
+"name": &"parado",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("s_4")}, {"duration": 1.0, "texture": SubResource("s_5")}, {"duration": 1.0, "texture": SubResource("s_6")}, {"duration": 1.0, "texture": SubResource("s_7")}],
+"loop": true,
+"name": &"andando",
+"speed": 6.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("s_8")}, {"duration": 1.0, "texture": SubResource("s_9")}],
+"loop": false,
+"name": &"arremesso",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("s_10")}],
+"loop": false,
+"name": &"pulando",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("s_11")}],
+"loop": false,
+"name": &"pisao",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("s_12")}],
+"loop": false,
+"name": &"bravo",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("s_13")}],
+"loop": false,
+"name": &"dano",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="s_15"]
+size = Vector2(100, 210)
+
+[sub_resource type="RectangleShape2D" id="s_16"]
+size = Vector2(75.0, 178.5)
+
+[sub_resource type="Animation" id="s_17"]
+resource_name = "dano"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.1, 0.3), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [Color(1, 0.3, 0.3, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+[sub_resource type="Animation" id="s_18"]
+resource_name = "sumir"
+length = 0.9
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.9), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]}
+
+[sub_resource type="AnimationLibrary" id="s_19"]
+_data = {&"dano": SubResource("s_17"), &"sumir": SubResource("s_18")}
+
+[node name="Tecnico" type="CharacterBody2D"]
+script = ExtResource("e_1")
+collision_layer = 4
+collision_mask = 1
+tipo = "tecnico"
+nome_exibido = "Professor Durval"
+fala_apresentacao = "Então você é o garoto da base?\nAqui no profissional quem manda é o meu CARTÃO VERMELHO!"
+vida = 12
+pontos = 1500
+fala_derrota = "Esse garoto... é fora de série!"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("s_14")
+animation = &"parado"
+autoplay = "parado"
+offset = Vector2(0, -148.0)
+
+[node name="Forma" type="CollisionShape2D" parent="."]
+position = Vector2(0, -105.0)
+shape = SubResource("s_15")
+
+[node name="Contato" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="Forma" type="CollisionShape2D" parent="Contato"]
+position = Vector2(0, -105.0)
+shape = SubResource("s_16")
+
+[node name="Efeito" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("s_19")}
+
+[node name="Balao" parent="." instance=ExtResource("e_20")]
+position = Vector2(-10, -232)
+
+[node name="SomDano" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_21")
+bus = &"Efeitos"
+
+[node name="SomCaiu" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_22")
+bus = &"Efeitos"
+
+[node name="SomArremesso" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_23")
+bus = &"Efeitos"
+
+[node name="SomImpacto" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_24")
+bus = &"Efeitos"
+
+[node name="TimerAtaque" type="Timer" parent="."]
+wait_time = 2.1
+one_shot = false
+
+[connection signal="timeout" from="TimerAtaque" to="." method="_on_timer_ataque_timeout"]
