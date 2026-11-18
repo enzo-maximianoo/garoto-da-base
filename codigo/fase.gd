@@ -4,6 +4,7 @@ extends Node2D
 
 @export var nome_fase = "Fase 1 - O Morro"
 @export var tem_chefe = false
+@export var final = false          # true so no estadio (portoes -> tela de campeao)
 @export var fala_inicio = "Bora, é agora!"
 @export var comprimento = 5200
 
@@ -57,9 +58,15 @@ func chefe_derrotado():
 	$SomTorcida.play()
 	$ParedeArena/Forma.set_deferred("disabled", true)
 	$ParedeArena.visible = false
-	$Saida.visible = true
-	$Saida.set_deferred("monitoring", true)
-	$Heroi/Balao.dizer("Próxima parada: o estádio!")
+	if final:
+		if has_node("Telao"):
+			$Telao.text = "CAMPEÃO!"
+		$Portao.abrir()
+		$Heroi/Balao.dizer("Os portões abriram!")
+	else:
+		$Saida.visible = true
+		$Saida.set_deferred("monitoring", true)
+		$Heroi/Balao.dizer("Próxima parada: o estádio!")
 
 
 func _on_saida_body_entered(corpo):

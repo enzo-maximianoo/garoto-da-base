@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://codigo/portao.gd" id="e_1"]
+[ext_resource type="Texture2D" path="res://graficos/cenarios/portao_fechado.png" id="e_2"]
+[ext_resource type="AudioStream" path="res://audio/efeitos/portao.wav" id="e_5"]
+
+[sub_resource type="RectangleShape2D" id="s_3"]
+size = Vector2(120, 220)
+
+[sub_resource type="RectangleShape2D" id="s_4"]
+size = Vector2(30, 220)
+
+[node name="Portao" type="Area2D"]
+script = ExtResource("e_1")
+collision_layer = 0
+collision_mask = 2
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -110)
+texture = ExtResource("e_2")
+
+[node name="Forma" type="CollisionShape2D" parent="."]
+position = Vector2(0, -110)
+shape = SubResource("s_3")
+
+[node name="Bloqueio" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape2D" parent="Bloqueio"]
+position = Vector2(-40, -110)
+shape = SubResource("s_4")
+
+[node name="SomPortao" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_5")
+bus = &"Efeitos"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
