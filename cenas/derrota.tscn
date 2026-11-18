@@ -1,0 +1,95 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://codigo/derrota.gd" id="e_1"]
+[ext_resource type="Texture2D" path="res://graficos/historia/derrota.png" id="e_2"]
+[ext_resource type="Shader" path="res://codigo/cor_do_time.gdshader" id="e_3"]
+[ext_resource type="AudioStream" path="res://audio/trilhas/derrota.ogg" id="e_5"]
+
+[sub_resource type="ShaderMaterial" id="s_4"]
+shader = ExtResource("e_3")
+shader_parameter/cor_time = Color(1, 0.5, 0, 1)
+
+[node name="Derrota" type="Control"]
+script = ExtResource("e_1")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fundo" type="TextureRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("e_2")
+expand_mode = 1
+material = SubResource("s_4")
+
+[node name="Titulo" type="Label" parent="."]
+offset_left = 760
+offset_top = 40
+offset_right = 1260
+offset_bottom = 140
+text = "FIM DE JOGO"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 64
+theme_override_constants/outline_size = 14
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.95, 0.2, 0.2, 1)
+
+[node name="Frase" type="Label" parent="."]
+offset_left = 780
+offset_top = 150
+offset_right = 1250
+offset_bottom = 250
+autowrap_mode = 3
+horizontal_alignment = 1
+text = "Todo craque já perdeu um jogo. O importante é voltar pro campo!"
+theme_override_font_sizes/font_size = 24
+theme_override_constants/outline_size = 6
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+
+[node name="Pontos" type="Label" parent="."]
+offset_left = 780
+offset_top = 255
+offset_right = 1250
+offset_bottom = 299
+text = "Pontos: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 28
+theme_override_constants/outline_size = 6
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+
+[node name="Botoes" type="VBoxContainer" parent="."]
+offset_left = 870
+offset_top = 320
+offset_right = 1170
+offset_bottom = 460
+theme_override_constants/separation = 16
+
+[node name="Tentar" type="Button" parent="Botoes"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 58)
+text = "Tentar de novo"
+
+[node name="Menu" type="Button" parent="Botoes"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 58)
+text = "Menu principal"
+
+[node name="Musica" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("e_5")
+bus = &"Musica"
+volume_db = -4.0
+autoplay = true
+
+[connection signal="finished" from="Musica" to="Musica" method="play"]
+[connection signal="pressed" from="Botoes/Tentar" to="." method="_on_tentar_pressed"]
+[connection signal="pressed" from="Botoes/Menu" to="." method="_on_menu_pressed"]
